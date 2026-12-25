@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UiPath Developer Roadmap — Basics to Certified Expert</title>
+<style>
+  :root{
+    --bg:#0f1419; --panel:#161d26; --panel2:#1c2531; --border:#2a3646;
+    --text:#e6edf3; --muted:#8b98a9; --accent:#fa4616; --accent2:#ff7a45;
+    --ok:#2ea043; --blue:#2f81f7; --purple:#a371f7; --gold:#d29922;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Segoe UI,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+  a{color:var(--accent2)} a:hover{color:#fff}
+  header{background:linear-gradient(135deg,#1a0d08 0%,#2a1209 40%,var(--bg) 100%);border-bottom:1px solid var(--border);padding:40px 24px 28px}
+  .wrap{max-width:1150px;margin:0 auto;padding:0 24px}
+  h1{margin:0 0 8px;font-size:2.2rem} h1 span{color:var(--accent)}
+  .sub{color:var(--muted);max-width:780px}
+  .overall{margin-top:22px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px 20px}
+  .bar{height:12px;background:#0b0f14;border-radius:8px;overflow:hidden;border:1px solid var(--border)}
+  .bar>div{height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));width:0;transition:width .4s}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  nav{position:sticky;top:0;z-index:10;background:rgba(15,20,25,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--border)}
+  nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+  nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:.85rem;padding:6px 10px;border-radius:20px;border:1px solid var(--border)}
+  nav a:hover{color:#fff;border-color:var(--accent)}
+  nav a.done{border-color:var(--ok);color:var(--ok)}
+  main{padding:28px 0 60px}
+  .intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:30px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+  .card h3{margin:0 0 6px;font-size:1rem}
+  .card p,.card li{color:var(--muted);font-size:.9rem;margin:0}
+  .timeline{position:relative;padding-left:34px}
+  .timeline:before{content:"";position:absolute;left:14px;top:0;bottom:0;width:2px;background:var(--border)}
+  .stage{position:relative;background:var(--panel);border:1px solid var(--border);border-radius:14px;margin-bottom:22px;overflow:visible}
+  .stage .dot{position:absolute;left:-31px;top:22px;width:24px;height:24px;border-radius:50%;background:var(--panel2);border:2px solid var(--border);display:grid;place-items:center;font-size:.7rem;font-weight:700}
+  .stage.complete .dot{background:var(--ok);border-color:var(--ok)}
+  .stage-head{padding:18px 20px;cursor:pointer;display:flex;gap:14px;align-items:flex-start;justify-content:space-between;border-radius:14px}
+  .stage-head:hover{background:var(--panel2)}
+  .stage-head h2{margin:0;font-size:1.2rem}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .tag{font-size:.72rem;padding:2px 8px;border-radius:10px;border:1px solid var(--border);color:var(--muted)}
+  .tag.cert{border-color:var(--accent);color:var(--accent2)}
+  .tag.lvl1{border-color:var(--blue);color:var(--blue)} .tag.lvl2{border-color:var(--purple);color:var(--purple)}
+  .tag.lvl3{border-color:var(--gold);color:var(--gold)} .tag.opt{border-style:dashed}
+  .mini{min-width:150px;text-align:right;font-size:.8rem;color:var(--muted)}
+  .mini .bar{height:7px;margin-top:4px}
+  .stage-body{display:none;padding:0 20px 20px;border-top:1px solid var(--border)}
+  .stage.open .stage-body{display:block}
+  .desc{color:var(--muted);margin:14px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+  .box{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:14px}
+  .box h4{margin:0 0 10px;font-size:.92rem;color:var(--accent2);text-transform:uppercase;letter-spacing:.04em}
+  ul.check{list-style:none;margin:0;padding:0}
+  ul.check li{display:flex;gap:9px;align-items:flex-start;padding:5px 0;font-size:.9rem;border-bottom:1px dashed #263140}
+  ul.check li:last-child{border-bottom:none}
+  ul.check input{margin-top:4px;accent-color:var(--ok);width:16px;height:16px;flex-shrink:0;cursor:pointer}
+  ul.check label{cursor:pointer}
+  ul.check input:checked+label{color:var(--muted);text-decoration:line-through}
+  ul.plain{margin:0;padding-left:18px;font-size:.9rem} ul.plain li{margin:4px 0}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .btn{display:inline-block;text-decoration:none;font-size:.85rem;padding:7px 12px;border-radius:8px;background:#21262d;border:1px solid var(--border);color:var(--text)}
+  .btn:hover{border-color:var(--accent);color:#fff}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .tools{display:flex;gap:8px;flex-wrap:wrap}
+  .tools button{background:#21262d;color:var(--text);border:1px solid var(--border);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:.85rem}
+  .tools button:hover{border-color:var(--accent)}
+  .tips{margin-top:34px}
+  footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px;border-top:1px solid var(--border)}
+  @media print{nav,.tools{display:none}.stage-body{display:block!important}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>UiPath <span>Developer</span> Roadmap</h1>
+    <p class="sub">A step-by-step, developer-focused path from absolute basics to expert — built on the official
+      <a href="https://academy.uipath.com/" target="_blank" rel="noopener">UiPath Academy</a> learning plans and
+      <a href="https://academy.uipath.com/certifications" target="_blank" rel="noopener">UiPath Certified Professional</a> exams.
+      Learn → Build → Practice test → Certify. One certification at a time.</p>
+    <div class="overall">
+      <div class="row"><strong>Overall progress</strong><span id="overallTxt">0%</span></div>
+      <div class="bar" style="margin-top:8px"><div id="overallBar"></div></div>
+      <div class="row" style="margin-top:12px">
+        <span class="sub" style="font-size:.85rem">Progress is saved automatically in this browser.</span>
+        <div class="tools">
+          <button onclick="toggleAll(true)">Expand all</button>
+          <button onclick="toggleAll(false)">Collapse all</button>
+          <button onclick="exportProgress()">Export progress</button>
+          <button onclick="document.getElementById('imp').click()">Import</button>
+          <button onclick="resetProgress()">Reset</button>
+          <input type="file" id="imp" accept=".json" style="display:none" onchange="importProgress(event)">
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap" id="nav"></div></nav>
+
+<main class="wrap">
+  <section class="intro">
+    <div class="card"><h3>🎯 Goal</h3><p>Become a UiPath expert developer and earn certifications in order — from Automation Developer Associate to Architect level.</p></div>
+    <div class="card"><h3>🔁 Loop per stage</h3><p>1) Finish the Academy learning plan &nbsp;2) Tick every skill &nbsp;3) Build the hands-on project &nbsp;4) Pass the free practice test &nbsp;5) Book the exam.</p></div>
+    <div class="card"><h3>🧰 Setup</h3><p>Create a free <a href="https://cloud.uipath.com/" target="_blank" rel="noopener">UiPath Automation Cloud</a> account and install Studio (Community). Practice on real apps every day.</p></div>
+    <div class="card"><h3>📅 Exams</h3><p>Exams are scheduled through <a href="https://www.pearsonvue.com/us/en/uipath.html" target="_blank" rel="noopener">Pearson VUE</a>. Always read the Exam Description Document first — it lists every tested topic.</p></div>
+  </section>
+
+  <div class="timeline" id="timeline"></div>
+
+  <section class="tips grid">
+    <div class="box"><h4>Study tips</h4><ul class="plain">
+      <li>Read each exam's <strong>Exam Description Document</strong> and map every objective to a checklist item.</li>
+      <li>Build, don't just watch — rebuild every Academy demo from scratch without the video.</li>
+      <li>Keep a GitHub repo of your practice projects (this repo!).</li>
+      <li>Take the free practice test <em>before</em> studying (baseline) and <em>after</em> (readiness). Aim for 85%+.</li>
+      <li>Use the <a href="https://docs.uipath.com/" target="_blank" rel="noopener">UiPath Docs</a> for activity properties and edge cases.</li>
+    </ul></div>
+    <div class="box"><h4>Useful resources</h4><ul class="plain">
+      <li><a href="https://academy.uipath.com/learning-plans" target="_blank" rel="noopener">All Academy learning plans</a></li>
+      <li><a href="https://academy.uipath.com/courses?sort=-date" target="_blank" rel="noopener">All Academy courses (newest first)</a></li>
+      <li><a href="https://forum.uipath.com/" target="_blank" rel="noopener">UiPath Community Forum</a></li>
+      <li><a href="https://docs.uipath.com/" target="_blank" rel="noopener">UiPath Documentation</a></li>
+      <li><a href="https://www.uipath.com/learning/certification/faqs" target="_blank" rel="noopener">Certification FAQs</a></li>
+      <li><a href="https://marketplace.uipath.com/" target="_blank" rel="noopener">UiPath Marketplace</a></li>
+    </ul></div>
+  </section>
+</main>
+
+<footer>Personal learning roadmap. Not affiliated with UiPath. Certification names and links sourced from academy.uipath.com — always verify current exam details on the official site.</footer>
+
+<script>
+const A = "https://academy.uipath.com";
+const DOC = "https://start.uipath.com/rs/995-XLT-886/images/";
+const VUE = "https://www.pearsonvue.com/us/en/uipath.html";
+
+const stages = [
+{
+  id:"s0", title:"Stage 0 — Foundations (no exam)", tags:[["Beginner","lvl1"],["Prerequisite",""]],
+  desc:"Get comfortable with automation concepts, the UiPath Platform, and programming basics used inside Studio (VB.NET/C# expressions).",
+  skills:[
+    "Understand RPA vs. agentic automation and what a 'process' is",
+    "Know the UiPath Platform: Studio, Robots/Assistant, Orchestrator, Automation Cloud",
+    "Create an Automation Cloud account and install UiPath Studio",
+    "Studio UI: ribbon, Activities/Project/Properties/Variables/Arguments panels",
+    "Project types: Process, Library, Test Automation; Windows vs. Windows-Legacy vs. Cross-platform",
+    "Programming basics: variables, data types (String, Int32, Boolean, DateTime, Array, List, Dictionary)",
+    "VB.NET / C# expressions: string methods, conditions, LINQ basics",
+    "Workflow types: Sequence, Flowchart, State Machine",
+    "Control flow: If, Switch, For Each, While, Do While, Break/Continue",
+    "Debugging: breakpoints, Step Into/Over, Locals, Immediate panel, logging (Log Message)"
+  ],
+  projects:["Hello-World: read a name via Input Dialog and log a greeting","Number guessing game using While + If","Clean up a list of names with string methods and write them to a text file"],
+  links:[["UiPath Academy home",A+"/"],["Browse all courses",A+"/courses?sort=-date"],["Automation Developer Associate learning plan",A+"/learning-plans/automation-developer-associate-training","primary"]]
+},
+{
+  id:"s1", title:"Stage 1 — Automation Developer Associate", tags:[["Certification #1","cert"],["Associate","lvl1"],["UiADAv1",""]],
+  desc:"First developer certification. Validates you can independently build simple automations with Studio, Robots and Orchestrator, or be a productive member of a team led by a senior developer.",
+  skills:[
+    "UI Automation (modern): Use Application/Browser, Click, Type Into, Get Text, Check App State",
+    "Selectors: full vs. partial, dynamic selectors with variables, wildcards, UI Explorer",
+    "Object Repository: screens, UI elements, reuse via libraries",
+    "Excel automation: Use Excel File, Read/Write Range, filter/sort, Workbook activities",
+    "DataTables: Build/Filter/Sort/Join/Lookup, For Each Row, Add Data Row",
+    "Email automation: Outlook/Gmail/Exchange/IMAP — get, filter, send, save attachments",
+    "PDF & text: Read PDF Text, Read PDF with OCR, Regex (Matches, Is Match, Replace)",
+    "File & folder operations (Path Exists, Copy/Move/Delete, Directory.GetFiles)",
+    "Arguments (In/Out/In-Out) and Invoke Workflow File; modular design",
+    "Error handling: Try Catch, Throw/Rethrow, Retry Scope, Global Exception Handler",
+    "System vs. Business exceptions",
+    "Orchestrator basics: folders, robots, machines, publishing packages, processes, jobs, triggers",
+    "Orchestrator Assets, Queues (Add Queue Item, Get Transaction Item, Set Transaction Status) and Logs",
+    "Integration Service: connectors and connections basics",
+    "Workflow Analyzer, naming conventions and UiPath best practices",
+    "Basic understanding of the REFramework structure",
+    "Process identification: which processes are good automation candidates"
+  ],
+  projects:["Invoice mailbox bot: download PDF attachments, extract totals with regex, write to Excel","Web scraping → Excel report with data scraping & DataTable filtering","Publish a process to Orchestrator, use an Asset for credentials and a time trigger"],
+  links:[["Learning Plan",A+"/learning-plans/automation-developer-associate-training","primary"],["Exam Description",DOC+"UiPath%20Certified%20Professional%20-%20Automation%20Developer%20Associate%20Exam%20Description.pdf?version=5"],["Free practice test","https://uipath.onlinetests.app/assess.aspx?aid=UIPATH-ADAV1-PT&apass=uippassword"],["Schedule exam",VUE]]
+},
+{
+  id:"s2", title:"Stage 2 — Automation Developer Professional", tags:[["Certification #2","cert"],["Professional","lvl2"],["UiADPv1",""]],
+  desc:"Proves deep hands-on experience with Studio, Robots and Orchestrator, and the ability to independently build or lead production-level automations in the Robotic Enterprise Framework (REFramework).",
+  skills:[
+    "REFramework in depth: Init, Get Transaction Data, Process, End states; Config.xlsx (Settings/Constants/Assets)",
+    "REFramework transaction types: QueueItem, DataRow, custom; retry mechanism",
+    "Dispatcher / Performer architecture with Orchestrator Queues",
+    "Queue features: SLA, unique reference, priorities, deadlines, postpone, retries, queue triggers",
+    "Advanced exception handling & screenshots, business rule exceptions",
+    "Advanced selectors, anchors, fuzzy/image/Computer Vision targeting",
+    "Libraries: create, version, publish and consume reusable components",
+    "Coded workflows & C# basics; Invoke Code; LINQ on DataTables",
+    "API automation: HTTP Request, JSON/XML deserialize, Integration Service",
+    "Orchestrator advanced: credential stores, robot accounts, roles/permissions, webhooks, alerts",
+    "Logging levels, custom log fields, monitoring & Insights basics",
+    "Testing: Test Cases, Mock testing, Workflow Analyzer rules, Test Manager basics",
+    "Version control (Git) in Studio; project dependencies & package management",
+    "Long-running workflows & Action Center (human-in-the-loop) basics",
+    "Production best practices: PDD → SDD → build → UAT → deploy"
+  ],
+  projects:["Full Dispatcher + Performer solution on REFramework with queues and retry logic","Reusable UI library (login/logout/navigate) consumed by two processes","API-based process using HTTP Request + JSON parsing with unit test cases"],
+  links:[["Learning Plan",A+"/learning-plans/automation-developer-professional-training","primary"],["Exam Description",DOC+"UiPath%20Certified%20Professional%20-%20Automation%20Developer%20Professional%20Exam%20Description.pdf?version=4"],["Free practice test","https://uipath.onlinetests.app/assess.aspx?aid=UIPATH-ADPV1-PT&key=uippassword"],["Schedule exam",VUE]]
+},
+{
+  id:"s3", title:"Stage 3 — Agentic Automation Associate", tags:[["Certification #3","cert"],["Associate","lvl1"],["AI Agents",""]],
+  desc:"Validates foundational skills for collaborating with AI agents in process automation — the new direction of the UiPath Platform.",
+  skills:[
+    "Agentic automation concepts: agents vs. robots vs. humans, when to use each",
+    "LLM fundamentals: prompts, context, tools, hallucinations, guardrails",
+    "Build a low-code agent in Agent Builder (Studio Web): system/user prompt, inputs/outputs",
+    "Give agents tools: processes, Integration Service activities, other agents",
+    "Context grounding / knowledge (indexes) for agents",
+    "Escalations & human-in-the-loop via Action Center",
+    "Agent evaluations: eval sets, evaluators, iterating on quality",
+    "AI Trust Layer: governance, data privacy and responsible AI",
+    "Publishing and running agents from Orchestrator"
+  ],
+  projects:["Email-triage agent that classifies requests and calls an RPA process as a tool","Policy Q&A agent grounded on a document index with escalation to a human"],
+  links:[["Agentic Automation Training",A+"/learning-plans/agentic-automation-developer-associate-training","primary"],["Exam Description",DOC+"UiPath%20Agentic%20Automation%20Associate%20Exam%20Description%20v1.0.pdf?version=0"],["Free practice test","https://uipath.onlinetests.app/assess.aspx?aid=UIPATH-AAAV1-PT&key=uippassword"],["Schedule exam",VUE]]
+},
+{
+  id:"s4", title:"Stage 4 — Specialized AI Associate", tags:[["Certification #4","cert"],["Associate","lvl1"],["Document Understanding",""]],
+  desc:"For developers with experience in Document Understanding and Communication Mining — first step toward intelligent document processing (IDP).",
+  skills:[
+    "Document Understanding framework: taxonomy, digitize, classify, extract, validate, export",
+    "Classifiers and extractors (ML, generative, form/regex-based)",
+    "Validation Station / Action Center validation tasks",
+    "Document Understanding modern projects & IXP basics",
+    "Communication Mining: sources, datasets, labels, general fields, training",
+    "AI Center basics: ML skills, packages, pipelines",
+    "Integrating DU results into RPA workflows"
+  ],
+  projects:["Invoice processing with DU: classify, extract, human validation, write to Excel/ERP","Communication Mining model on a sample email dataset routed to queues"],
+  links:[["Learning Plan",A+"/learning-plans/specialized-ai-associate-training","primary"],["Exam Description",DOC+"UiPath%20Certified%20Professional%20-%20Specialized%20AI%20Associate%20v1.0%20Exam%20Description.pdf?version=1"],["Free practice test","https://uipath.onlinetests.app/assess.aspx?aid=UIPATH-SAIAV1-PT&key=uippassword"],["Schedule exam","https://home.pearsonvue.com/uipath"]]
+},
+{
+  id:"s5", title:"Stage 5 — Agentic Automation Professional", tags:[["Certification #5","cert"],["Professional","lvl2"],["AI Agents",""]],
+  desc:"Design, build and govern solutions that orchestrate autonomous agents, automation routines, enterprise systems and human decisions — with scalability, observability and responsible AI.",
+  skills:[
+    "Agent-driven workflow design patterns; multi-agent solutions",
+    "Coded agents (Python SDK, LangGraph etc.) vs. low-code agents",
+    "UiPath Maestro: BPMN process orchestration of agents, robots, people and APIs",
+    "Maestro Flow / API workflows and Integration Service in agent solutions",
+    "Advanced context grounding, tool design and prompt engineering",
+    "Evaluations, tracing and observability of agents in production",
+    "Governance: AI Trust Layer policies, access policies, guardrails",
+    "Deployment, solution packaging and lifecycle management"
+  ],
+  projects:["Maestro process: agent reviews claims, robot updates system, human approves exceptions","Coded agent with tools + evaluation set and trace analysis"],
+  links:[["Agentic Automation Training",A+"/learning-plans/agentic-automation-developer-associate-training","primary"],["Exam Description",DOC+"UiPath%20Agentic%20Automation%20Professional%20Exam%20Description.pdf"],["Free practice test","https://uipath.onlinetests.app/assess.aspx?aid=UIPATH-AAPV1-PT&key=uippassword"],["Schedule exam",VUE]]
+},
+{
+  id:"s6", title:"Stage 6 — Specialized AI Professional", tags:[["Certification #6","cert"],["Professional","lvl2"],["IDP / ML",""]],
+  desc:"Extensive hands-on experience with Document Understanding, Communication Mining and AI Center — building and leading AI-powered production automations.",
+  skills:[
+    "Production-grade DU: custom ML extractors, training & retraining loops",
+    "Confidence thresholds, validation strategies, exception handling for AI",
+    "Communication Mining advanced: model quality, streams, integration with automations",
+    "AI Center: datasets, pipelines (training/evaluation/full), deployment of ML skills",
+    "Monitoring & improving AI model performance over time",
+    "Designing end-to-end cognitive automations (AI + RPA + humans)"
+  ],
+  projects:["End-to-end IDP solution with retraining pipeline and Action Center validation","Train and deploy a custom ML skill and consume it from a workflow"],
+  links:[["Learning Plan",A+"/learning-plans/automation-developer-specialized-ai-professional-training","primary"],["Exam Description",DOC+"UiPath%20Certified%20Professional%20-%20Specialized%20AI%20Pro%20Exam%20Description.pdf?version=4"],["Free practice test","https://uipath.onlinetests.app/assess.aspx?aid=UIPATH-SAIV1-PT&key=uippassword"],["Schedule exam",VUE]]
+},
+{
+  id:"s7", title:"Stage 7 — Agentic Automation Builder Professional", tags:[["Certification #7","cert"],["Professional","lvl3"],["Maestro + Coding Agents",""]],
+  desc:"Design, build, orchestrate and operate end-to-end agentic solutions — combining deterministic automation, UiPath Maestro, AI agent design and AI-assisted development with UiPath for Coding Agents.",
+  skills:[
+    "End-to-end agentic solution design (robots + agents + humans + APIs)",
+    "UiPath Maestro orchestration: BPMN, case management, process apps",
+    "AI-assisted development with UiPath for Coding Agents (uip CLI, coding agent skills)",
+    "Evaluation-driven development for agents",
+    "Governance & observability: traces, Insights, alerts, policies",
+    "Safe production operations and incident handling"
+  ],
+  projects:["Capstone: build a complete agentic solution with Maestro and a coding agent, with evals and monitoring"],
+  links:[["Browse courses",A+"/courses?sort=-date","primary"],["Exam Description",DOC+"UiPath%20Agentic%20Automation%20Builder%20Professional%20Exam%20Description.pdf?version=0"],["Free practice test","https://uipath.onlinetests.app/assess.aspx?aid=AABPPRACTICETESTJAP&key=AABPPRACTICETEST"],["Schedule exam",VUE]]
+},
+{
+  id:"s8", title:"Stage 8 — Automation Solution Architect Professional", tags:[["Certification #8","cert"],["Expert","lvl3"],["Architect",""]],
+  desc:"Advanced expertise in automation architecture, the technology stack and the UiPath Automation Implementation Methodology — the 'expert' milestone for senior developers.",
+  skills:[
+    "UiPath Automation Implementation Methodology (discovery → design → build → test → deploy → hypercare)",
+    "Solution design documents (SDD) and architecture decisions",
+    "Platform architecture: Automation Cloud vs. Automation Suite vs. standalone",
+    "Scalability: robot sizing, queues, workload balancing, high availability",
+    "Security: credential management, roles, network & identity considerations",
+    "Reusable component strategy, CoE standards, code reviews",
+    "CI/CD for automations, environments and release management",
+    "Integrating AI, agents, DU and APIs into enterprise architecture"
+  ],
+  projects:["Write a full SDD for a multi-process solution and present architecture trade-offs","Set up a CI/CD pipeline that packs, tests and deploys a process"],
+  links:[["Learning Plan",A+"/learning-plans/automation-solution-architect-training","primary"],["Exam Description",DOC+"UiPath%20Certified%20-%20Solution%20Architect%20v1.0%20Exam%20Description_v1.0.pdf?version=1"],["Free practice test","https://uipath.onlinetests.app/assess.aspx?aid=UIPATH-ASAPV1-PT&key=uippassword"],["Schedule exam",VUE]]
+},
+{
+  id:"s9", title:"Optional — Test Cloud Architect Professional", tags:[["Optional","cert opt"],["Professional","lvl2"],["Testing",""]],
+  desc:"Execute, monitor and optimize end-to-end testing with UiPath Test Cloud: UI & API test automation, data-driven testing, reusable components and AI-powered testing agents.",
+  skills:[
+    "Test Manager: requirements, test cases, test sets, results",
+    "UI and API test automation in Studio (Test Automation projects)",
+    "Data-driven testing & mocking",
+    "Reusable test components and verification activities",
+    "AI-powered testing agents across the test lifecycle",
+    "Test execution, scheduling and CI/CD integration"
+  ],
+  projects:["Data-driven regression suite for a web app linked to Test Manager"],
+  links:[["Learning Plans (see exam description)",A+"/learning-plans","primary"],["Exam Description",DOC+"UiPath%20Test%20Cloud%20Architect%20Professional%20Exam%20Description.pdf"],["Free practice test","https://uipath.onlinetests.app/assess.aspx?aid=UIPATH-TCAPV1-PT&key=uippassword"],["Schedule exam",VUE]]
+}
+];
+
+const KEY="uipath-roadmap-v1";
+let state={};
+try{state=JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}};
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function groups(s){
+  const sk=s.skills.map((t,i)=>({id:`${s.id}-k${i}`,t}));
+  const pj=s.projects.map((t,i)=>({id:`${s.id}-p${i}`,t}));
+  const fin=[{id:`${s.id}-pt`,t:"Passed the free practice test (85%+)"}];
+  if(s.id!=="s0") fin.push({id:`${s.id}-cert`,t:"🏆 Passed the certification exam"});
+  return {sk,pj,fin,all:[...sk,...pj,...fin]};
+}
+function checklist(arr){
+  return `<ul class="check">${arr.map(x=>`<li><input type="checkbox" id="${x.id}" ${state[x.id]?"checked":""}><label for="${x.id}">${esc(x.t)}</label></li>`).join("")}</ul>`;
+}
+function render(){
+  const tl=document.getElementById("timeline"), nav=document.getElementById("nav");
+  tl.innerHTML=""; nav.innerHTML="";
+  stages.forEach((s,idx)=>{
+    const g=groups(s);
+    const el=document.createElement("section");
+    el.className="stage"; el.id=s.id;
+    el.innerHTML=`
+      <div class="dot">${idx}</div>
+      <div class="stage-head">
+        <div><h2>${esc(s.title)}</h2><div class="tags">${s.tags.map(([t,c])=>`<span class="tag ${c}">${esc(t)}</span>`).join("")}</div></div>
+        <div class="mini"><span class="pct">0%</span><div class="bar"><div></div></div></div>
+      </div>
+      <div class="stage-body">
+        <p class="desc">${esc(s.desc)}</p>
+        <div class="grid">
+          <div class="box"><h4>Skills to master</h4>${checklist(g.sk)}</div>
+          <div>
+            <div class="box"><h4>Hands-on projects</h4>${checklist(g.pj)}</div>
+            <div class="box" style="margin-top:14px"><h4>Exam readiness</h4>${checklist(g.fin)}</div>
+          </div>
+        </div>
+        <div class="links">${s.links.map(([t,u,c])=>`<a class="btn ${c||""}" href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}</div>
+      </div>`;
+    el.querySelector(".stage-head").onclick=()=>el.classList.toggle("open");
+    tl.appendChild(el);
+    const a=document.createElement("a"); a.href="#"+s.id; a.id="nav-"+s.id;
+    const parts=s.title.split("—");
+    a.textContent=parts.length>1?parts[1].trim():s.title;
+    a.onclick=()=>el.classList.add("open");
+    nav.appendChild(a);
+  });
+  document.querySelectorAll('ul.check input').forEach(cb=>cb.onchange=()=>{state[cb.id]=cb.checked;save();update();});
+  const first=stages.find(s=>groups(s).all.some(x=>!state[x.id]));
+  if(first) document.getElementById(first.id).classList.add("open");
+  update();
+}
+function update(){
+  let tot=0,done=0;
+  stages.forEach(s=>{
+    const it=groups(s).all, d=it.filter(x=>state[x.id]).length;
+    tot+=it.length; done+=d;
+    const p=Math.round(d/it.length*100), el=document.getElementById(s.id);
+    el.querySelector(".pct").textContent=`${d}/${it.length} · ${p}%`;
+    el.querySelector(".mini .bar div").style.width=p+"%";
+    el.classList.toggle("complete",p===100);
+    document.getElementById("nav-"+s.id).classList.toggle("done",p===100);
+  });
+  const p=Math.round(done/tot*100);
+  document.getElementById("overallBar").style.width=p+"%";
+  document.getElementById("overallTxt").textContent=`${done}/${tot} items · ${p}%`;
+}
+function toggleAll(o){document.querySelectorAll(".stage").forEach(s=>s.classList.toggle("open",o));}
+function resetProgress(){if(confirm("Reset all progress?")){state={};save();render();}}
+function exportProgress(){
+  const b=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="uipath-progress.json";a.click();
+}
+function importProgress(e){
+  const f=e.target.files[0]; if(!f) return;
+  f.text().then(t=>{try{state=JSON.parse(t);save();render();}catch(err){alert("Invalid file");}});
+}
+render();
+</script>
+</body>
+</html>
