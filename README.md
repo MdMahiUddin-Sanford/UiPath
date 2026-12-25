@@ -21,6 +21,16 @@ A personal, developer-focused roadmap to become a UiPath expert — starting fro
 
 Each stage has a skills checklist, hands-on projects, and links to the official [UiPath Academy](https://academy.uipath.com/) learning plan, exam description, free practice test, and exam scheduling. Progress is saved in your browser (export/import supported).
 
+## Learn & test each skill
+
+Click any skill to open its lesson panel:
+
+1. **Learn** — 4–6 topics with explanations, examples and doc links. Tick each topic once you understand it.
+2. **Quiz** — unlocks after all topics are studied. 5 exam-style questions (shuffled each attempt) with explanations.
+3. **Pass with 4/5 or better** and the skill is automatically crossed off ✅.
+
+92 skills · 460 quiz questions in `data/content-*.js`.
+
 ## Use
 
 Open `index.html` in a browser, or visit the GitHub Pages link above.
